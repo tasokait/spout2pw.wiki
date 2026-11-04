@@ -2,6 +2,8 @@
 
 **[Main website](https://spout2pw.lina.yt/)**
 
+**This is a maintained fork, the original work belongs to hoshinolina**
+
 No more green screens, no more UI overlays! Use Spout2 output with Windows apps running in Proton, and send the video directly to OBS.
 
 https://github.com/user-attachments/assets/b6f4f5a3-518c-4c20-b3e7-af96a523c75d
@@ -10,8 +12,7 @@ https://github.com/user-attachments/assets/b6f4f5a3-518c-4c20-b3e7-af96a523c75d
 
 If you like this tool, please help support my work!
 
-[![Github-sponsors](https://img.shields.io/github/sponsors/hoshinolina?label=Sponsor&logo=GitHub)](https://lina.yt/sponsor)
-[![Ko-Fi](https://shields.io/badge/ko--fi-Tip-ff5f5f?logo=ko-fi)](https://lina.yt/kofi)
+[![buy me a coffee](https://img.shields.io/badge/buy_me_a-coffee-orange)](https://buymeacoffee.com/kaitsukita)
 
 ## What is this?
 
@@ -19,7 +20,7 @@ Spout2PW is an extension for Proton/Wine that bridges [Spout2](https://spout.zea
 
 Spout2 is an app-to-app video streaming technology for Windows, and PipeWire is a general audio/video streaming framework for Linux. When you run a Windows app with Spout2 support under Proton/Wine, Spout2PW takes its Spout2 streams out from the "virtual Windows world" and seamlessly converts them to PipeWire streams in the "native Linux world".
 
-Then, you can use [OBS-PWVideo](https://github.com/hoshinolina/obs-pwvideo) to add them as a source directly in the Linux version of OBS.
+Then, you can use [OBS-PWVideo](https://github.com/tasokait/obs-pwvideo) to add them as a source directly in the Linux version of OBS.
 
 ## Installation
 
@@ -27,7 +28,7 @@ Then, you can use [OBS-PWVideo](https://github.com/hoshinolina/obs-pwvideo) to a
 
 You need to install both Spout2PW (the Proton/Wine extension) and OBS-PWVideo (the OBS plugin).
 
-Grab the latest Spout2PW release (named **spout2pw-x.x.x-bin.tar.gz**) from the [releases page](https://github.com/hoshinolina/spout2pw/releases) and extract it. You should normally extract it somewhere in your home directory (if you use Steam Flatpak see [that section](#with-steam-flatpak) for special considerations).
+Grab the latest Spout2PW release (named **spout2pw-x.x.x-bin.tar.gz**) from the [releases page](https://github.com/tasokait/spout2pw/releases) and extract it. You should normally extract it somewhere in your home directory (if you use Steam Flatpak see [that section](#with-steam-flatpak) for special considerations).
 
 Spout2PW comes in a folder with a version number, such as **spout2pw-0.1.2** (this is to make it clear what version you downloaded/extracted). To be able to update it more easily, you might want to rename it to just **spout2pw**. That way, when you update it, you won't have to change the Steam launch settings. This would look like this:
 
@@ -58,14 +59,16 @@ The plugin is available directly in Fedora as a package called **obs-studio-plug
 ### Arch (and CachyOS, etc.)
 
 The plugin is available as an [AUR package](https://aur.archlinux.org/packages/obs-pwvideo) (note: this package is maintained by a third party and may not always be fully up to date).
+(not the currently maintained fork)
 
 ### Ubuntu/Debian users
 
 A .deb package is available on the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases). Note: the .deb build is not officially tested, it is provided as a convenience. It requires a relatively recent system, LTS distros may not work.
+(not the currently maintained fork)
 
-### Other distros
+### Other distros/maintained fork
 
-Use the portable plugin package from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases). It's named `obs-pwvideo-X.X.X-x86_64-ubuntu-gnu.tar.xz`, but it should work on other Linux distros as long as the system dependencies are recent enough. Extract it and move the **obs-pwvideo** folder into `~/.config/obs-studio/plugins/`.
+Use the portable plugin package from the [obs-pwvideo releases page](https://github.com/tasokait/obs-pwvideo/releases). It's named `obs-pwvideo-X.X.X-x86_64-ubuntu-gnu.tar.xz`, but it should work on other Linux distros as long as the system dependencies are recent enough. Extract it and move the **obs-pwvideo** folder into `~/.config/obs-studio/plugins/`.
 
 ## Usage
 
@@ -218,4 +221,4 @@ Unlike Spout2, PipeWire does not do anything until both sides are connected and 
 
 ## What about native Linux apps?
 
-Spout2PW uses [libfunnel](https://github.com/hoshinolina/libfunnel/) under the hood, which is a library I developed to make creating PipeWire video streams easy. In other words, it's analogous to the Spout2 SDK on Windows itself. If you are an application developer and you want to add PipeWire video support to a native Linux build of your app, please check out that repo! The raw PipeWire API is extremely complicated and difficult to use, so libfunnel exists to bridge the gap and take care of all the details for you.
+Spout2PW uses [libfunnel](https://github.com/hoshinolina/libfunnel/) under the hood, which is a library Hoshino Lina developed to make creating PipeWire video streams easy. In other words, it's analogous to the Spout2 SDK on Windows itself. If you are an application developer and you want to add PipeWire video support to a native Linux build of your app, please check out that repo! The raw PipeWire API is extremely complicated and difficult to use, so libfunnel exists to bridge the gap and take care of all the details for you.
